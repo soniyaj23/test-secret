@@ -13,6 +13,9 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+env:
+  OPENAIKEY: ${{ secrets.OPENAI_KEY }}
+
 jobs:
   # This workflow contains a single job called "build"
   build:
@@ -27,9 +30,6 @@ jobs:
       # Sets up MATLAB on a GitHub-hosted runner
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v3
-
-        env:
-           OPENAIKEY: ${{ secrets.OPENAI_KEY }}
 
       # You can use "run-command" to execute custom MATLAB scripts, functions, or statements
       # ci.yml
