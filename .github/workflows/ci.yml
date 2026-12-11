@@ -44,9 +44,14 @@ jobs:
       #     command: generateReport;
 
       # ci.yml
-      - name: Print secrets
+      - name: Modify env var
         uses: matlab-actions/run-command@v3
         env:
            DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        with:
+          command: disp(getenv('DB_PASSWORD')); setenv('DB_PASSWORD','newValue');
+
+      - name: Verify env var value
+        uses: matlab-actions/run-command@v3
         with:
           command: disp(getenv('DB_PASSWORD'))
