@@ -28,6 +28,9 @@ jobs:
       - name: Set up MATLAB
         uses: matlab-actions/setup-matlab@v3
 
+        env:
+           OPENAIKEY: ${{ secrets.OPENAI_KEY }}
+
       # You can use "run-command" to execute custom MATLAB scripts, functions, or statements
       # ci.yml
       # - name: Using importSecrets
@@ -46,8 +49,6 @@ jobs:
       # ci.yml
       - name: Modify env var
         uses: matlab-actions/run-command@v3
-        env:
-           OPENAIKEY: ${{ secrets.OPENAI_KEY }}
         with:
           command: disp(getenv('OPENAIKEY')); setenv('OPENAIKEY','newValue');
 
